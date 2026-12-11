@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arnelita — pramoninė santechnika nuo 1995 m. (koncepcija)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --graphite:#14181b; --iron:#23292e; --steel:#e9ecee; --zinc:#f5f6f7; --line:#d5dade;
+  --green:#1f8a46; --green2:#16703a; --red:#d62f1f; --ink:#15191c; --muted:#5d666d; --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;color:var(--ink);background:var(--zinc);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-variation-settings:"wdth" 72;font-weight:800;line-height:.98;letter-spacing:-.005em}
+h2{font-size:clamp(36px,5vw,64px);margin-bottom:14px}
+.lead{font-size:19px;color:var(--muted);max-width:60ch}
+section{padding:100px 0}
+
+.concept{background:#ffd23f;color:#201a00;font-size:13.5px;padding:7px 20px;text-align:center;font-weight:600}
+.concept a{font-weight:800}
+.topbar{background:var(--graphite);color:#b9c1c7;font-size:14px}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;min-height:40px;padding-top:6px;padding-bottom:6px}
+.topbar b{color:#fff;font-weight:600}
+.topbar .promo{margin-left:auto;color:#fff}
+.topbar .promo span{background:var(--red);color:#fff;font-weight:800;padding:2px 8px;border-radius:4px;margin-right:6px}
+.topbar a{text-decoration:none}
+
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:28px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-variation-settings:"wdth" 125;font-weight:900;font-size:22px;letter-spacing:.06em}
+nav.main{display:flex;gap:24px;margin-left:auto}
+nav.main a{text-decoration:none;font-weight:600;font-size:15.5px;color:#30373c}
+nav.main a:hover{color:var(--green)}
+.langs{display:flex;gap:2px;background:var(--steel);border-radius:8px;padding:3px}
+.langs button{border:0;background:none;font-size:13px;font-weight:700;padding:5px 10px;border-radius:6px;color:var(--muted)}
+.langs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:8px;padding:14px 22px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green2)}
+.btn-line{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-white{background:#fff;color:var(--ink)}
+.burger{display:none;background:none;border:0;margin-left:auto;padding:8px}
+
+/* hero */
+.hero{background:var(--graphite);color:#fff;padding:0;position:relative;overflow:visible}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;min-height:620px}
+.hgrid>*{min-width:0}
+.hleft{padding:84px 56px 70px 0;display:flex;flex-direction:column;justify-content:center}
+.year{font-variation-settings:"wdth" 125;font-weight:800;color:var(--green);font-size:15px;letter-spacing:.04em;margin-bottom:18px}
+.hero h1{font-size:clamp(50px,7.4vw,104px);font-weight:900}
+.hero h1 span{display:block;color:#9aa5ad;font-weight:700}
+.hero p{color:#c3cbd1;font-size:19px;max-width:48ch;margin:24px 0 32px}
+.search{position:relative;max-width:620px}
+.search .box{display:flex;align-items:center;background:#fff;border-radius:10px;padding:6px 6px 6px 18px;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.search svg{flex:0 0 22px;color:#7a858d}
+.search input{flex:1;border:0;outline:0;font-size:18px;padding:12px 0;color:var(--ink);min-width:0;background:transparent}
+.search .btn{padding:13px 18px}
+.results{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;color:var(--ink);border-radius:10px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);overflow:hidden;display:none;z-index:30;max-height:420px;overflow-y:auto}
+.results.on{display:block}
+.results a{display:flex;justify-content:space-between;gap:16px;padding:13px 18px;text-decoration:none;border-bottom:1px solid #eef0f2}
+.results a:hover,.results a.act{background:#eef7f1}
+.results a b{font-weight:600}
+.results a small{color:var(--muted);white-space:nowrap}
+.results .none{padding:16px 18px;color:var(--muted)}
+.chipsQ{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chipsQ button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#dfe5e9;border-radius:999px;padding:6px 13px;font-size:14px}
+.chipsQ button:hover{background:rgba(255,255,255,.16)}
+.hright{position:relative;margin-right:calc(-1*(100vw - min(100vw,var(--max)))/2 - 28px)}
+.hright img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hright::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--graphite) 0%,rgba(20,24,27,0) 30%)}
+.stats{background:var(--iron);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats div{padding:26px 22px 26px 0;border-right:1px solid rgba(255,255,255,.1)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-variation-settings:"wdth" 72;font-weight:900;font-size:44px;line-height:1}
+.stats span{color:#b4bdc3;font-size:14.5px}
+
+/* catalog */
+.cat{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grp{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.grp .img{height:170px;overflow:hidden;background:var(--steel)}
+.grp .img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.grp:hover .img img{transform:scale(1.04)}
+.grp .tx{padding:20px 22px 22px}
+.grp h3{font-size:28px;margin-bottom:12px}
+.grp ul{list-style:none;display:grid;gap:2px}
+.grp li a{display:flex;justify-content:space-between;text-decoration:none;padding:6px 0;border-bottom:1px dashed #e1e5e8;font-size:15.5px}
+.grp li a:hover{color:var(--green)}
+.grp li a::after{content:"›";color:#9aa3a9}
+.grp.wide{grid-column:span 2;flex-direction:row}
+.grp.wide .img{height:auto;flex:0 0 46%}
+.grp.wide .tx{flex:1}
+.grp.wide ul{grid-template-columns:1fr 1fr;column-gap:22px}
+.brands{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;margin-top:44px;padding-top:30px;border-top:1px solid var(--line);color:#8a949b}
+.brands span{font-variation-settings:"wdth" 125;font-weight:800;font-size:21px;letter-spacing:.04em}
+
+/* quote */
+.quote{background:var(--graphite);color:#fff;position:relative;overflow:hidden}
+.quote .bg{position:absolute;inset:0}
+.quote .bg img{width:100%;height:100%;object-fit:cover;opacity:.22}
+.quote .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.quote .lead{color:#c3cbd1}
+.qsteps{list-style:none;display:grid;gap:16px;margin-top:30px;counter-reset:q}
+.qsteps li{display:flex;gap:16px;counter-increment:q;color:#d7dde1}
+.qsteps li::before{content:counter(q);flex:0 0 34px;height:34px;border-radius:8px;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
+.qform{background:#fff;color:var(--ink);border-radius:16px;padding:30px;display:grid;gap:12px}
+.qform label{font-size:14px;font-weight:700;color:var(--muted)}
+.qform textarea,.qform input,.qform select{width:100%;border:1px solid var(--line);border-radius:8px;padding:13px 14px;background:var(--zinc)}
+.qform textarea{min-height:150px;resize:vertical;line-height:1.5}
+.qform textarea:focus,.qform input:focus,.qform select:focus{outline:2px solid var(--green);border-color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:11px 6px;font-weight:600;font-size:15px;color:var(--muted)}
+.seg button[aria-pressed=true]{border-color:var(--green);background:#eef7f1;color:var(--green2)}
+.lines{font-size:14px;color:var(--muted)}
+.err{color:var(--red);font-size:14px;min-height:18px}
+.ok{display:none;border-radius:12px;background:#eef7f1;padding:22px}
+.ok h3{font-size:30px;margin-bottom:6px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:2px solid var(--ink)}
+.why div{padding:24px 22px 0 0}
+.why h3{font-size:26px;margin-bottom:8px}
+.why p{color:var(--muted);font-size:15.5px}
+
+/* places */
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.place{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.place .t{font-size:13.5px;font-weight:700;color:var(--green)}
+.place h3{font-size:24px;margin:6px 0 10px}
+.place p{color:var(--muted);font-size:15px}
+.place a{display:inline-block;margin-top:12px;font-weight:700;font-size:15px;color:var(--ink)}
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:30px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.phones a{padding:18px 20px;text-decoration:none;border-right:1px solid var(--line)}
+.phones a:last-child{border-right:0}
+.phones small{display:block;color:var(--muted);font-size:13.5px}
+.phones b{font-size:17px;font-weight:700}
+.phones a:hover b{color:var(--green)}
+iframe.map{width:100%;height:340px;border:0;border-radius:14px;margin-top:16px;background:var(--steel)}
+
+footer{background:var(--graphite);color:#98a2a9;padding:40px 0 96px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 36px}
+footer a{color:#fff}
+.mbar{display:none}
+
+@media (prefers-reduced-motion:reduce){.grp .img img{transition:none}html{scroll-behavior:auto}}
+@media (max-width:1040px){
+  nav.main{display:none}.burger{display:block}
+  header.open nav.main{display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:#fff;padding:16px 28px 24px;gap:16px;border-bottom:1px solid var(--line)}
+  .hgrid{grid-template-columns:1fr}
+  .hleft{padding:56px 0 40px}
+  .hright{height:260px;margin:0 -28px}
+  .hright::after{background:linear-gradient(180deg,var(--graphite) 0%,rgba(20,24,27,0) 40%)}
+  .cat{grid-template-columns:1fr 1fr}
+  .grp.wide{grid-column:span 2}
+  .quote .wrap{grid-template-columns:1fr}
+  .why,.places{grid-template-columns:1fr 1fr}
+  .phones{grid-template-columns:1fr 1fr}
+  .phones a{border-bottom:1px solid var(--line)}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  section{padding:70px 0}
+  .topbar .promo{margin-left:0}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,24,27,.97)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .hright{margin:0 -18px}
+  .cat,.why,.places{grid-template-columns:1fr}
+  .grp.wide{grid-column:auto;flex-direction:column}
+  .grp.wide .img{height:170px;flex:none}
+  .grp.wide ul{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .qform{padding:22px}
+  .search .btn span{display:none}
+  .topbar .hide-m{display:none}
+  .hbar .btn-green{display:none}
+  .hbar{gap:14px}
+}
+</style>
+</head>
+<body>
+<div class="concept" data-i="concept">Koncepcija — tai ne oficiali UAB „Arnelita“ svetainė. Paruošė Procesaa · <a href="tel:+37061676205">+370 616 76 205</a></div>
+<div class="topbar"><div class="wrap">
+  <span><b data-i="tb_h">I–V 8:00–17:00</b></span>
+  <span class="hide-m" data-i="tb_x">Gruodžio 28–31 d. nedirbame</span>
+  <a class="hide-m" href="mailto:info@arnelita.lt">info@arnelita.lt</a>
+  <a class="promo" href="https://arnelita.lt/" target="_blank" rel="noopener"><span>−10 %</span><b data-i="tb_p">užsakant internetu</b></a>
+</div></div>
+
+<header id="hdr">
+  <div class="wrap hbar">
+    <a class="logo" href="#top" aria-label="Arnelita">
+      <svg width="34" height="30" viewBox="0 0 34 30"><path d="M14 0h8l12 30h-8l-2.4-6.2H12.6L10.2 30H2z" fill="#1f8a46"/><path d="M15 17.6h6.6L18.3 9z" fill="#fff"/><path d="M0 30L9 7h4L4 30z" fill="#9aa5ad"/></svg>
+      <b>ARNELITA</b>
+    </a>
+    <nav class="main" id="nav">
+      <a href="#katalogas" data-i="n1">Katalogas</a>
+      <a href="#uzklausa" data-i="n2">Užklausa pagal sąrašą</a>
+      <a href="#parduotuves" data-i="n3">Parduotuvės</a>
+      <a href="#kontaktai" data-i="n4">Kontaktai</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Kalba"><button data-l="lt" aria-pressed="true">LT</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <a class="btn btn-green" href="https://arnelita.lt/" target="_blank" rel="noopener" data-i="shop" style="padding:11px 18px;font-size:15px">E. parduotuvė</a>
+    <button class="burger" id="burger" aria-label="Meniu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hgrid">
+    <div class="hleft">
+      <div class="year" data-i="year">NUO 1995 M. · KAUNAS · KLAIPĖDA</div>
+      <h1 data-i="h1">Pramoninė santechnika<span>sandėlyje, ne kataloge</span></h1>
+      <p data-i="hp">Plieninės ir ketaus jungtys, flanšai, žalvarinė armatūra, press sistemos ir katilinių įranga. 31 metai patirties — rasime net tai, ko neturime lentynoje.</p>
+      <div class="search" id="search">
+        <div class="box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" autocomplete="off" data-ph="ph_q" placeholder="Ieškokite: alkūnės, flanšai, Grundfos, PPR…" aria-label="Paieška">
+          <a class="btn btn-green" id="qBtn" href="#katalogas"><span data-i="find">Ieškoti</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="flex:0 0 18px;color:#fff"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="results" id="res" role="listbox"></div>
+      </div>
+      <div class="chipsQ" id="chipsQ"></div>
+    </div>
+    <div class="hright"><img src="https://images.unsplash.com/photo-1642797735471-3e90055c5ff9?w=2000&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1642797735471-3e90055c5ff9?w=1000&q=80&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1642797735471-3e90055c5ff9?w=2000&q=80&auto=format&fit=crop 2000w, https://images.unsplash.com/photo-1642797735471-3e90055c5ff9?w=3000&q=80&auto=format&fit=crop 3000w" sizes="(max-width:1040px) 100vw, 50vw" alt="Vamzdžių jungtys ir filtrai" fetchpriority="high"></div>
+  </div>
+  <div class="stats"><div class="wrap">
+    <div><b>31</b><span data-i="s1">metai rinkoje — nuo 1995 m.</span></div>
+    <div><b>60+</b><span data-i="s2">prekių grupių sandėlyje</span></div>
+    <div><b>2</b><span data-i="s3">parduotuvės: Kaune ir Klaipėdoje</span></div>
+    <div><b>8</b><span data-i="s4">šalių gamintojai</span></div>
+  </div></div>
+</section>
+
+<section id="katalogas">
+  <div class="wrap">
+    <h2 data-i="c_h">Katalogas</h2>
+    <p class="lead" data-i="c_p">Visos prekių grupės vienoje vietoje. Paspaudus atsidaro e. parduotuvė su kainomis ir likučiais.</p>
+    <div class="cat" id="cat"></div>
+    <div class="brands"><span>WATTS</span><span>GRUNDFOS</span><span>ESBE</span><span>CIMM</span><span>GEBO</span><span>CIMBERIO</span><span>Schneider</span></div>
+  </div>
+</section>
+
+<section class="quote" id="uzklausa">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1759148414485-5f624fe9d1ea?w=2000&q=70&auto=format&fit=crop" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div>
+      <h2 data-i="q_h">Turite sąrašą? Atsiųskite visą</h2>
+      <p class="lead" data-i="q_p">Montuotojams, statybos ir šildymo įmonėms. Nereikia ieškoti kiekvienos prekės atskirai — įklijuokite sąrašą iš sąmatos ar projekto.</p>
+      <ol class="qsteps">
+        <li data-i="qs1">Įklijuojate sąrašą: pavadinimas, dydis, kiekis</li>
+        <li data-i="qs2">Sukomplektuojame ir atsiunčiame pasiūlymą su kainomis</li>
+        <li data-i="qs3">Atsiimate Kaune ar Klaipėdoje arba pristatome</li>
+      </ol>
+    </div>
+    <div class="qform" id="qform">
+      <div id="qIn" style="display:grid;gap:12px">
+        <label for="list" data-i="ql1">Prekių sąrašas</label>
+        <textarea id="list" data-ph="ph_list" placeholder="Alkūnė 90° DN50 — 20 vnt.&#10;Flanšas T01A DN80 PN16 — 8 vnt.&#10;Rutulinis ventilis 1/2&quot; — 15 vnt."></textarea>
+        <div class="lines" id="lines"></div>
+        <label data-i="ql2">Kaip atsiimsite?</label>
+        <div class="seg" id="pick"></div>
+        <div class="two">
+          <input id="qc" type="text" autocomplete="organization" data-ph="ph_co" placeholder="Įmonė arba vardas">
+          <input id="qp" type="tel" autocomplete="tel" data-ph="ph_ph" placeholder="Telefonas arba el. paštas">
+        </div>
+        <div class="err" id="qerr"></div>
+        <button class="btn btn-green" id="qsend" data-i="qb">Gauti pasiūlymą</button>
+      </div>
+      <div class="ok" id="qok"><h3 data-i="ok_h">Gavome jūsų sąrašą</h3><p data-i="ok_p">Tai koncepcija — tikroje svetainėje sąrašas iškart ateitų pardavimų skyriui el. paštu, o klientas gautų patvirtinimą.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-i="w_h">Kodėl Arnelita</h2>
+    <div class="why" id="why"></div>
+  </div>
+</section>
+
+<section id="parduotuves" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-i="p_h">Parduotuvės ir atsiėmimas</h2>
+    <p class="lead" data-i="p_p">I–V 8:00–17:00. Klaipėdoje penktadieniais iki 16:00. Savaitgaliais ir švenčių dienomis nedirbame.</p>
+    <div class="places" id="places"></div>
+    <div id="kontaktai" class="phones" ></div>
+    <iframe class="map" loading="lazy" title="Arnelita Kaunas" src="https://maps.google.com/maps?q=Pramon%C4%97s%20pr.%2023,%20Kaunas&z=14&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 1995–2026 UAB „Arnelita“ · Europos pr. 106C, Kaunas · <a href="mailto:info@arnelita.lt">info@arnelita.lt</a></div>
+    <div data-i="foot">Koncepcija: Procesaa, <a href="https://procesaa.lt" target="_blank" rel="noopener">procesaa.lt</a> · Nuotraukos: Unsplash</div>
+  </div>
+</footer>
+<div class="mbar"><a class="btn btn-white" href="tel:+37065697434" data-i="m1">Skambinti</a><a class="btn btn-green" href="#uzklausa" data-i="m2">Siųsti sąrašą</a></div>
+
+<script>
+const BASE='https://arnelita.lt/catalog/';
+/* [slug, LT name, EN name, extra keywords] */
+const C={
+ steel:[['standartin_s_alk_n_s_standard_elbows_st_otvody','Plieninės alkūnės','Steel elbows','alkune elbow otvod 90 45 dn'],
+  ['plok_ti_flan_ai_t01a_plain_t01a_ploskie_t01a','Flanšai T01A','Flanges T01A','flansas flange en1092 pn16 pn10'],
+  ['koncentriniai_p235gh_concentric_p235gh_kontsentrik_','Koncentriniai perėjimai','Concentric reducers','perejimas reducer redukcija'],
+  ['tri_akiai_lyg_s_steel_tees_eq_stalnye_troyniki','Plieniniai trišakiai','Steel tees','trisakis tee troynik'],
+  ['plieniniai_vamzd_iai_steel_pipes_stalnye_truby','Plieniniai vamzdžiai','Steel pipes','vamzdis pipe truba'],
+  ['ilgasriegiai_long_threads_sgon','Ilgasriegiai nipeliai','Long threads','nipelis sriegis sgon thread']],
+ cast:[['90_92_alk_n_s_90_92_elbows_90_92_otvody_','Ketaus alkūnės 90–92','Cast iron elbows 90–92','ketus alkune cinkuotos'],
+  ['u_ver_iamos_ketaus_jungtys_gebo_gebo_production_gebo_produktsiya','GEBO užveržiamos jungtys','GEBO couplings','gebo ketus mova coupling']],
+ brass:[['alvariniai_rut_ventiliai_brass_ball_valves_latunnye_sharovye_krany','Žalvariniai rutuliniai ventiliai','Brass ball valves','ventilis ciaupas valve kran zalvaris'],
+  ['alvariniai_vo_tuvai_check_flaves_and_filters_obratnye_klapany_i_filtry','Atbuliniai vožtuvai ir filtrai','Check valves and filters','vozuvas filtras check valve'],
+  ['alvarin_s_jungtys_brass_fittings_latunnye_fitingi_1','Žalvarinės jungtys','Brass fittings','zalvaris fitingas brass'],
+  ['cimberio_balansiniai_ventiliai_balancing_valves_balansirovochnye_klapany','CIMBERIO balansiniai ventiliai','CIMBERIO balancing valves','cimberio balansinis']],
+ press:[['press_jungtys_press_fittings_press_fitingi','Press jungtys','Press fittings','press presas'],
+  ['press_cinkuoto_plieno_fitingai_fittings_press_fitingi','Press cinkuoto plieno fitingai','Galvanised steel press fittings','cinkuotas press'],
+  ['presuojamo_ner_dijan_io_plieno_sistemaaisi316_press_steel_system_aisi316_press_sistema_stal_aisi316','Nerūdijančio plieno AISI316 sistema','Stainless AISI316 press system','aisi316 nerudijantis inox stainless'],
+  ['akum_presai_ir_antgaliai_jiems','Akumuliatoriniai presai','Battery press tools','presas irankis tool']],
+ heat:[['esbe_katilini_ranga_esbe_esbe_produktsiya','ESBE katilinių įranga','ESBE boiler equipment','esbe katiline maisymo voztuvas'],
+  ['watts_produkcija_watts_production_watts_produktsiya','WATTS produkcija','WATTS products','watts'],
+  ['i_sipl_timo_indai_cimm_cimm_xp_tanks_cimm_rasshiritelnye_baki','Išsiplėtimo indai CIMM','CIMM expansion tanks','issiplėtimo indas bakas expansion tank cimm'],
+  ['kolektoriai_ir_eurokunusai_collectors_kollektory','Kolektoriai ir eurokūgiai','Manifolds','kolektorius grindinis manifold'],
+  ['grundfos_siurbliai_grundfos_pumps_grundfos_nasosy_','GRUNDFOS siurbliai','GRUNDFOS pumps','siurblys pump grundfos nasos'],
+  ['manometrai_termometrai_monometeres_thermometeres','Manometrai ir termometrai','Gauges and thermometers','manometras termometras gauge']],
+ plastic:[['vamzd_iai_ppr_pipes_ppr_truby_ppr','PPR vamzdžiai','PPR pipes','ppr plastikas'],
+  ['fitingai_ppr_fittings_ppr_fitingi_ppr','PPR fitingai','PPR fittings','ppr fitingas'],
+  ['plastikin_s_pe_plastic_pe_plastik_pe','PE jungtys','PE fittings','pe polietilenas']],
+ mount:[['vamzd_i_laikikliai_pipe_clamps_derzhateli_trub','Vamzdžių laikikliai','Pipe clamps','laikiklis apkaba clamp'],
+  ['sandarinimo_priem_sealing_mater_uplotnenie_sreds','Sandarinimo priemonės','Sealing materials','sandarinimas linai teflonas'],
+  ['santechnin_chemija_plumbing_chemistry_santekhnicheskaya_khimiya','Santechninė chemija','Plumbing chemicals','chemija'],
+  ['lanks_ios_santechnin_s_arnel_s_plumbing_hose_bodoprovodnye_shlangi_','Lanksčios žarnelės','Flexible hoses','zarnele hose']]
+};
+const G={
+ lt:{steel:'Plieninės jungtys ir flanšai',cast:'Ketaus jungtys',brass:'Žalvaris ir armatūra',press:'Press sistemos',heat:'Katilinių įranga',plastic:'Plastikiniai vamzdžiai',mount:'Montavimui'},
+ en:{steel:'Steel fittings and flanges',cast:'Cast iron fittings',brass:'Brass and valves',press:'Press systems',heat:'Boiler room equipment',plastic:'Plastic piping',mount:'Installation'}};
+const IMG={steel:'1538474705339-e87de81450e8',brass:'1707409464203-df2f21c32b9c',press:'1711571603482-6023e3721132',heat:'1786294112341-b86211513b92'};
+const ORDER=['steel','brass','press','heat','cast','plastic','mount'];
+const T={
+lt:{concept:'Koncepcija — tai ne oficiali UAB „Arnelita“ svetainė. Paruošė Procesaa · <a href="tel:+37061676205">+370 616 76 205</a>',
+tb_h:'I–V 8:00–17:00',tb_x:'Gruodžio 28–31 d. nedirbame',tb_p:'užsakant internetu',n1:'Katalogas',n2:'Užklausa pagal sąrašą',n3:'Parduotuvės',n4:'Kontaktai',shop:'E. parduotuvė',
+year:'NUO 1995 M. · KAUNAS · KLAIPĖDA',h1:'Pramoninė santechnika<span>sandėlyje, ne kataloge</span>',
+hp:'Plieninės ir ketaus jungtys, flanšai, žalvarinė armatūra, press sistemos ir katilinių įranga. 31 metai patirties — rasime net tai, ko neturime lentynoje.',
+ph_q:'Ieškokite: alkūnės, flanšai, Grundfos, PPR…',find:'Ieškoti',none:'Neradote? Atsiųskite užklausą — surasime.',qchips:['Alkūnės','Flanšai','Rutuliniai ventiliai','Grundfos','PPR','AISI316'],
+s1:'metai rinkoje — nuo 1995 m.',s2:'prekių grupių sandėlyje',s3:'parduotuvės: Kaune ir Klaipėdoje',s4:'šalių gamintojai',
+c_h:'Katalogas',c_p:'Visos prekių grupės vienoje vietoje. Paspaudus atsidaro e. parduotuvė su kainomis ir likučiais.',
+q_h:'Turite sąrašą? Atsiųskite visą',q_p:'Montuotojams, statybos ir šildymo įmonėms. Nereikia ieškoti kiekvienos prekės atskirai — įklijuokite sąrašą iš sąmatos ar projekto.',
+qs1:'Įklijuojate sąrašą: pavadinimas, dydis, kiekis',qs2:'Sukomplektuojame ir atsiunčiame pasiūlymą su kainomis',qs3:'Atsiimate Kaune ar Klaipėdoje arba pristatome',
+ql1:'Prekių sąrašas',ph_list:'Alkūnė 90° DN50 — 20 vnt.\nFlanšas T01A DN80 PN16 — 8 vnt.\nRutulinis ventilis 1/2" — 15 vnt.',ql2:'Kaip atsiimsite?',pick:['Kaunas','Klaipėda','Pristatymas'],
+ph_co:'Įmonė arba vardas',ph_ph:'Telefonas arba el. paštas',qb:'Gauti pasiūlymą',lines:n=>n?`${n} ${n===1?'eilutė':(n%10>=2&&n%10<=9&&(n%100<10||n%100>20))?'eilutės':'eilučių'} sąraše`:'',
+err:'Įklijuokite sąrašą ir nurodykite, kaip su jumis susisiekti',ok_h:'Gavome jūsų sąrašą',ok_p:'Tai koncepcija — tikroje svetainėje sąrašas iškart ateitų pardavimų skyriui el. paštu, o klientas gautų patvirtinimą.',
+w_h:'Kodėl Arnelita',why:[['31 metai','Lietuvoje dirbame nuo 1995 m. — žinome, ko reikia montuotojams ir įmonėms.'],['Gamintojai iš 8 šalių','Tiesioginiai ryšiai su patikimais Europos ir Azijos gamintojais.'],['Specialūs užsakymai','Neturime lentynoje? Užsakysime pagal jūsų poreikį.'],['Pristatymas','Prekes pristatome ne tik Lietuvoje.']],
+p_h:'Parduotuvės ir atsiėmimas',p_p:'I–V 8:00–17:00. Klaipėdoje penktadieniais iki 16:00. Savaitgaliais ir švenčių dienomis nedirbame.',
+places:[['Parduotuvė','Kaunas','Pramonės pr. 23','I–V 8:00–17:00'],['Parduotuvė','Klaipėda','Mainų g. 5','I–IV 8:00–17:00, V iki 16:00'],['Prekių atsiėmimas','Kaunas','Europos pr. 122','I–V 8:00–17:00'],['Biuras','Kaunas','Europos pr. 106C','I–V 8:00–17:00']],
+map:'Žemėlapis',ph:[['Parduotuvė','+370 607 31966','+37060731966'],['Prekių pardavimas','+370 656 97434','+37065697434'],['Prekių pardavimas','+370 611 31612','+37061131612'],['Administracija','+370 698 51195','+37069851195'],['Buhalterija','+370 620 48868','+37062048868']],
+foot:'Koncepcija: Procesaa, <a href="https://procesaa.lt" target="_blank" rel="noopener">procesaa.lt</a> · Nuotraukos: Unsplash',m1:'Skambinti',m2:'Siųsti sąrašą'},
+en:{concept:'Concept — not the official UAB Arnelita website. Prepared by Procesaa · <a href="tel:+37061676205">+370 616 76 205</a>',
+tb_h:'Mon–Fri 8:00–17:00',tb_x:'Closed 28–31 December',tb_p:'for online orders',n1:'Catalogue',n2:'Quote from a list',n3:'Shops',n4:'Contact',shop:'Online shop',
+year:'SINCE 1995 · KAUNAS · KLAIPĖDA',h1:'Industrial plumbing<span>in stock, not just in a catalogue</span>',
+hp:'Steel and cast iron fittings, flanges, brass valves, press systems and boiler room equipment. 31 years of experience — we’ll find even what isn’t on our shelves.',
+ph_q:'Search: elbows, flanges, Grundfos, PPR…',find:'Search',none:'Can’t find it? Send us a request — we’ll source it.',qchips:['Elbows','Flanges','Ball valves','Grundfos','PPR','AISI316'],
+s1:'years on the market — since 1995',s2:'product groups in stock',s3:'shops: Kaunas and Klaipėda',s4:'countries we source from',
+c_h:'Catalogue',c_p:'Every product group in one place. Each link opens the online shop with prices and stock.',
+q_h:'Got a list? Send all of it',q_p:'For installers, construction and heating companies. No need to search item by item — paste the list from your estimate or project.',
+qs1:'Paste your list: item, size, quantity',qs2:'We pick it and send a priced quote',qs3:'Collect in Kaunas or Klaipėda, or we deliver',
+ql1:'Item list',ph_list:'Elbow 90° DN50 — 20 pcs\nFlange T01A DN80 PN16 — 8 pcs\nBall valve 1/2" — 15 pcs',ql2:'How will you collect?',pick:['Kaunas','Klaipėda','Delivery'],
+ph_co:'Company or name',ph_ph:'Phone or email',qb:'Get a quote',lines:n=>n?`${n} line${n===1?'':'s'} in the list`:'',
+err:'Paste your list and tell us how to reach you',ok_h:'We’ve got your list',ok_p:'This is a concept — on the real site the list would go straight to the sales team by email, and the customer would get a confirmation.',
+w_h:'Why Arnelita',why:[['31 years','Operating in Lithuania since 1995 — we know what installers and companies need.'],['Makers from 8 countries','Direct links with reliable European and Asian manufacturers.'],['Special orders','Not on the shelf? We’ll order it for you.'],['Delivery','We deliver beyond Lithuania too.']],
+p_h:'Shops and collection',p_p:'Mon–Fri 8:00–17:00. Klaipėda closes at 16:00 on Fridays. Closed at weekends and on public holidays.',
+places:[['Shop','Kaunas','Pramonės pr. 23','Mon–Fri 8:00–17:00'],['Shop','Klaipėda','Mainų g. 5','Mon–Thu 8:00–17:00, Fri to 16:00'],['Goods collection','Kaunas','Europos pr. 122','Mon–Fri 8:00–17:00'],['Office','Kaunas','Europos pr. 106C','Mon–Fri 8:00–17:00']],
+map:'Map',ph:[['Shop','+370 607 31966','+37060731966'],['Sales','+370 656 97434','+37065697434'],['Sales','+370 611 31612','+37061131612'],['Administration','+370 698 51195','+37069851195'],['Accounting','+370 620 48868','+37062048868']],
+foot:'Concept: Procesaa, <a href="https://procesaa.lt" target="_blank" rel="noopener">procesaa.lt</a> · Photos: Unsplash',m1:'Call',m2:'Send a list'}
+};
+let L='lt',pick=0,act=-1;const $=id=>document.getElementById(id);
+const U=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=78&auto=format&fit=crop`;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function index(){const out=[];ORDER.forEach(g=>C[g].forEach(c=>out.push({g,slug:c[0],name:L==='lt'?c[1]:c[2],key:norm(c[1]+' '+c[2]+' '+c[3]+' '+G.lt[g]+' '+G.en[g])})));return out}
+function search(){
+  const v=norm($('q').value.trim()),r=$('res');act=-1;
+  if(!v){r.classList.remove('on');return}
+  const words=v.split(/\s+/).filter(w=>w.length>1&&!/^((dn|pn)\d*|\d+([.,/]\d+)?(mm|")?)$/.test(w));if(!words.length){r.classList.remove('on');return}const hits=index().filter(x=>words.every(w=>x.key.includes(w))).slice(0,8);
+  r.innerHTML=hits.length?hits.map(h=>`<a href="${BASE+h.slug}/" target="_blank" rel="noopener"><b>${h.name}</b><small>${G[L][h.g]}</small></a>`).join(''):`<div class="none"><a href="#uzklausa" style="border:0;padding:0;display:inline;color:var(--green);font-weight:700">${T[L].none}</a></div>`;
+  r.classList.add('on');
+}
+$('q').addEventListener('input',search);
+$('q').addEventListener('keydown',e=>{const a=[...$('res').querySelectorAll('a[target]')];if(!a.length)return;
+  if(e.key==='ArrowDown'){act=Math.min(act+1,a.length-1);e.preventDefault()}else if(e.key==='ArrowUp'){act=Math.max(act-1,0);e.preventDefault()}else if(e.key==='Enter'){(a[act]||a[0]).click();return}else return;
+  a.forEach((x,i)=>x.classList.toggle('act',i===act))});
+document.addEventListener('click',e=>{if(!$('search').contains(e.target))$('res').classList.remove('on')});
+$('qBtn').onclick=e=>{if($('q').value.trim()){e.preventDefault();search();$('q').focus()}};
+function seg(){const t=T[L];$('pick').innerHTML='';t.pick.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p;b.setAttribute('aria-pressed',i===pick);b.onclick=()=>{pick=i;seg()};$('pick').appendChild(b)})}
+function lines(){const n=$('list').value.split('\n').filter(s=>s.trim()).length;$('lines').textContent=T[L].lines(n)}
+$('list').addEventListener('input',lines);
+$('qsend').onclick=()=>{if(!$('list').value.trim()||$('qp').value.trim().length<5){$('qerr').textContent=T[L].err;return}$('qerr').textContent='';$('qIn').style.display='none';$('qok').style.display='block'};
+function render(){
+  const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.innerHTML=v});
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  $('chipsQ').innerHTML=t.qchips.map(c=>`<button type="button">${c}</button>`).join('');
+  $('chipsQ').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;search();$('q').focus()});
+  $('cat').innerHTML=ORDER.map((g,i)=>{const items=C[g].map(c=>`<li><a href="${BASE+c[0]}/" target="_blank" rel="noopener">${L==='lt'?c[1]:c[2]}</a></li>`).join('');
+    const img=IMG[g]?`<div class="img"><img src="${U(IMG[g],i===0?1200:800)}" alt="${G[L][g]}" loading="lazy"></div>`:'';
+    return `<article class="grp${i===0?' wide':''}">${img}<div class="tx"><h3>${G[L][g]}</h3><ul>${items}</ul></div></article>`}).join('');
+  $('why').innerHTML=t.why.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
+  $('places').innerHTML=t.places.map(p=>`<div class="place"><div class="t">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}<br>${p[3]}</p><a href="https://maps.google.com/?q=${encodeURIComponent(p[2]+', '+p[1])}" target="_blank" rel="noopener">${t.map} ›</a></div>`).join('');
+  $('kontaktai').innerHTML=t.ph.map(p=>`<a href="tel:${p[2]}"><small>${p[0]}</small><b>${p[1]}</b></a>`).join('');
+  seg();lines();if($('q').value)search();
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('ar_l',L)}catch(e){}render()});
+try{const v=localStorage.getItem('ar_l');if(v&&T[v])L=v}catch(e){}
+$('burger').onclick=()=>{const o=$('hdr').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>$('hdr').classList.remove('open'));
+render();
+</script>
+</body>
+</html>
