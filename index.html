@@ -57,14 +57,14 @@ nav.main a:hover{color:var(--green)}
 .burger{display:none;background:none;border:0;margin-left:auto;padding:8px}
 
 /* hero */
-.hero{background:var(--graphite);color:#fff;padding:0;position:relative;overflow:visible}
-.hgrid{display:grid;grid-template-columns:1.05fr .95fr;min-height:620px}
+.hero{background:var(--graphite);color:#fff;padding:0;position:relative;overflow-x:clip}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;min-height:560px}
 .hgrid>*{min-width:0}
-.hleft{padding:84px 56px 70px 0;display:flex;flex-direction:column;justify-content:center}
+.hleft{padding:56px 56px 56px 0;display:flex;flex-direction:column;justify-content:center}
 .year{font-variation-settings:"wdth" 125;font-weight:800;color:var(--green);font-size:15px;letter-spacing:.04em;margin-bottom:18px}
-.hero h1{font-size:clamp(50px,7.4vw,104px);font-weight:900}
+.hero h1{font-size:clamp(44px,5.4vw,78px);font-weight:900}
 .hero h1 span{display:block;color:#9aa5ad;font-weight:700}
-.hero p{color:#c3cbd1;font-size:19px;max-width:48ch;margin:24px 0 32px}
+.hero p{color:#c3cbd1;font-size:18px;max-width:50ch;margin:20px 0 26px}
 .search{position:relative;max-width:620px}
 .search .box{display:flex;align-items:center;background:#fff;border-radius:10px;padding:6px 6px 6px 18px;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
 .search svg{flex:0 0 22px;color:#7a858d}
@@ -91,7 +91,7 @@ nav.main a:hover{color:var(--green)}
 .stats span{color:#b4bdc3;font-size:14.5px}
 
 /* catalog */
-.cat{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .grp{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .grp .img{height:170px;overflow:hidden;background:var(--steel)}
 .grp .img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -102,9 +102,7 @@ nav.main a:hover{color:var(--green)}
 .grp li a{display:flex;justify-content:space-between;text-decoration:none;padding:6px 0;border-bottom:1px dashed #e1e5e8;font-size:15.5px}
 .grp li a:hover{color:var(--green)}
 .grp li a::after{content:"›";color:#9aa3a9}
-.grp.wide{grid-column:span 2;flex-direction:row}
-.grp.wide .img{height:auto;flex:0 0 46%}
-.grp.wide .tx{flex:1}
+.grp.wide{grid-column:span 2}
 .grp.wide ul{grid-template-columns:1fr 1fr;column-gap:22px}
 .brands{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;margin-top:44px;padding-top:30px;border-top:1px solid var(--line);color:#8a949b}
 .brands span{font-variation-settings:"wdth" 125;font-weight:800;font-size:21px;letter-spacing:.04em}
@@ -167,7 +165,6 @@ footer a{color:#fff}
   .hright{height:260px;margin:0 -28px}
   .hright::after{background:linear-gradient(180deg,var(--graphite) 0%,rgba(20,24,27,0) 40%)}
   .cat{grid-template-columns:1fr 1fr}
-  .grp.wide{grid-column:span 2}
   .quote .wrap{grid-template-columns:1fr}
   .why,.places{grid-template-columns:1fr 1fr}
   .phones{grid-template-columns:1fr 1fr}
@@ -181,8 +178,7 @@ footer a{color:#fff}
   .wrap{padding:0 18px}
   .hright{margin:0 -18px}
   .cat,.why,.places{grid-template-columns:1fr}
-  .grp.wide{grid-column:auto;flex-direction:column}
-  .grp.wide .img{height:170px;flex:none}
+  .grp.wide{grid-column:auto}
   .grp.wide ul{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}
   .qform{padding:22px}
@@ -417,8 +413,8 @@ function render(){
   $('chipsQ').innerHTML=t.qchips.map(c=>`<button type="button">${c}</button>`).join('');
   $('chipsQ').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;search();$('q').focus()});
   $('cat').innerHTML=ORDER.map((g,i)=>{const items=C[g].map(c=>`<li><a href="${BASE+c[0]}/" target="_blank" rel="noopener">${L==='lt'?c[1]:c[2]}</a></li>`).join('');
-    const img=IMG[g]?`<div class="img"><img src="${U(IMG[g],i===0?1200:800)}" alt="${G[L][g]}" loading="lazy"></div>`:'';
-    return `<article class="grp${i===0?' wide':''}">${img}<div class="tx"><h3>${G[L][g]}</h3><ul>${items}</ul></div></article>`}).join('');
+    const img=IMG[g]?`<div class="img"><img src="${U(IMG[g],800)}" alt="${G[L][g]}" loading="lazy"></div>`:'';
+    return `<article class="grp${g==='mount'?' wide':''}">${img}<div class="tx"><h3>${G[L][g]}</h3><ul>${items}</ul></div></article>`}).join('');
   $('why').innerHTML=t.why.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
   $('places').innerHTML=t.places.map(p=>`<div class="place"><div class="t">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}<br>${p[3]}</p><a href="https://maps.google.com/?q=${encodeURIComponent(p[2]+', '+p[1])}" target="_blank" rel="noopener">${t.map} ›</a></div>`).join('');
   $('kontaktai').innerHTML=t.ph.map(p=>`<a href="tel:${p[2]}"><small>${p[0]}</small><b>${p[1]}</b></a>`).join('');
